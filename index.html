@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymTrack — Progress Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="logo">GymTrack</div>
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="tab-btn" data-tab="workout">Log Workout</button>
+        <button class="tab-btn" data-tab="stats">Daily Stats</button>
+        <button class="tab-btn" data-tab="progress">Progress</button>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- ===== DASHBOARD ===== -->
+      <section id="tab-dashboard" class="tab-content active">
+        <h2 class="section-title">Today's Overview</h2>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">&#9878;</div>
+            <div><span class="stat-value" id="dash-weight">&#8212;</span><span class="stat-unit" id="dash-weight-unit"></span></div>
+            <div class="stat-label">Body Weight</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">&#128293;</div>
+            <div><span class="stat-value" id="dash-calories">&#8212;</span></div>
+            <div class="stat-label">Calories</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">&#128095;</div>
+            <div><span class="stat-value" id="dash-steps">&#8212;</span></div>
+            <div class="stat-label">Steps</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Recent Workouts</div>
+          <div id="recent-workouts"></div>
+        </div>
+      </section>
+
+      <!-- ===== LOG WORKOUT ===== -->
+      <section id="tab-workout" class="tab-content">
+        <div class="card">
+          <div class="card-title">New Workout Session</div>
+
+          <div class="form-group">
+            <label for="workout-date">Workout Date</label>
+            <input type="date" id="workout-date">
+          </div>
+
+          <div class="workout-form-row">
+            <div class="form-group" style="flex:1;margin-bottom:0">
+              <label for="exercise-name-input">Exercise Name</label>
+              <input type="text" id="exercise-name-input"
+                     placeholder="e.g. Bench Press, Squat, Deadlift&#8230;"
+                     list="exercise-suggestions" autocomplete="off">
+              <datalist id="exercise-suggestions">
+                <option value="Bench Press">
+                <option value="Incline Bench Press">
+                <option value="Dumbbell Bench Press">
+                <option value="Squat">
+                <option value="Front Squat">
+                <option value="Deadlift">
+                <option value="Romanian Deadlift">
+                <option value="Overhead Press">
+                <option value="Barbell Row">
+                <option value="Pull-ups">
+                <option value="Lat Pulldown">
+                <option value="Seated Cable Row">
+                <option value="Bicep Curl">
+                <option value="Tricep Pushdown">
+                <option value="Leg Press">
+                <option value="Leg Curl">
+                <option value="Leg Extension">
+                <option value="Calf Raise">
+                <option value="Hip Thrust">
+                <option value="Lateral Raise">
+                <option value="Face Pull">
+                <option value="Chest Fly">
+                <option value="Dips">
+              </datalist>
+            </div>
+            <button class="btn btn-primary" id="add-exercise-btn">+ Add Exercise</button>
+          </div>
+
+          <div id="workout-session"></div>
+
+          <div class="btn-row" style="margin-top:1.25rem">
+            <button class="btn btn-success" id="save-workout-btn">Save Workout</button>
+            <button class="btn btn-secondary" id="clear-workout-btn">Clear</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Workout History</div>
+          <div id="workout-history"></div>
+        </div>
+      </section>
+
+      <!-- ===== DAILY STATS ===== -->
+      <section id="tab-stats" class="tab-content">
+        <div class="card">
+          <div class="card-title">Log Daily Stats</div>
+
+          <div class="form-group">
+            <label for="stats-date">Date</label>
+            <input type="date" id="stats-date">
+          </div>
+
+          <div class="two-col">
+            <div class="form-group">
+              <label for="body-weight">Body Weight</label>
+              <input type="number" id="body-weight" min="0" step="0.1" placeholder="e.g. 185.5">
+            </div>
+            <div class="form-group">
+              <label for="weight-unit">Unit</label>
+              <select id="weight-unit">
+                <option value="lbs">lbs</option>
+                <option value="kg">kg</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="form-group">
+              <label for="calories">Calories (kcal)</label>
+              <input type="number" id="calories" min="0" step="1" placeholder="e.g. 2400">
+            </div>
+            <div class="form-group">
+              <label for="steps">Steps</label>
+              <input type="number" id="steps" min="0" step="1" placeholder="e.g. 8500">
+            </div>
+          </div>
+
+          <button class="btn btn-success" id="save-stats-btn">Save Stats</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Stats History</div>
+          <div id="stats-history"></div>
+        </div>
+      </section>
+
+      <!-- ===== PROGRESS ===== -->
+      <section id="tab-progress" class="tab-content">
+
+        <div class="card">
+          <div class="card-title">Body Weight</div>
+          <div class="chart-wrap">
+            <canvas id="weight-chart"></canvas>
+            <div id="weight-chart-empty" class="chart-empty">
+              <div class="empty-state-icon">&#9878;</div>
+              <div>Log your weight to see progress</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Calories</div>
+          <div class="chart-wrap">
+            <canvas id="calories-chart"></canvas>
+            <div id="calories-chart-empty" class="chart-empty">
+              <div class="empty-state-icon">&#128293;</div>
+              <div>Log your calories to see history</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Steps</div>
+          <div class="chart-wrap">
+            <canvas id="steps-chart"></canvas>
+            <div id="steps-chart-empty" class="chart-empty">
+              <div class="empty-state-icon">&#128095;</div>
+              <div>Log your steps to see history</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Exercise Progress (max weight per session)</div>
+          <div class="progress-filter">
+            <label for="exercise-select">Exercise</label>
+            <select id="exercise-select">
+              <option value="">&#8212; No exercises logged yet &#8212;</option>
+            </select>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="exercise-chart"></canvas>
+            <div id="exercise-chart-empty" class="chart-empty">
+              <div class="empty-state-icon">&#127947;</div>
+              <div>Log workouts to track exercise progress</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
